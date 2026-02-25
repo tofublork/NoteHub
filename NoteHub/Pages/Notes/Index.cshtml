@@ -1,0 +1,43 @@
+@page
+@model NoteHub.Pages.Notes.IndexModel
+@{
+    ViewData["Title"] = "My Notes";
+}
+
+<h1>My Notes</h1>
+
+<p>
+    <a asp-page="Create" class="btn btn-primary">Create New Note</a>
+</p>
+
+@if (Model.Notes.Any())
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Created</th>
+                <th>Updated</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var note in Model.Notes)
+            {
+                <tr>
+                    <td>@note.Title</td>
+                    <td>@note.CreatedAt.ToString("g")</td>
+                    <td>@note.UpdatedAt.ToString("g")</td>
+                    <td>
+                        <a asp-page="Edit" asp-route-id="@note.Id" class="btn btn-sm btn-secondary">Edit</a>
+                        <a asp-page="Delete" asp-route-id="@note.Id" class="btn btn-sm btn-danger">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No notes yet. <a asp-page="Create">Create your first note!</a></p>
+}
